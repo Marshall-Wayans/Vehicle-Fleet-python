@@ -1,4 +1,3 @@
-# frontend/views/dashboard.py
 import customtkinter as ctk
 import requests
 import threading
@@ -55,7 +54,7 @@ class DashboardView(ctk.CTkScrollableFrame):
 
         self.refresh_dashboard()
 
-    # -------------------------------------------------------------------
+
     def refresh_dashboard(self):
         for lbl in self.stat_labels:
             lbl.configure(text="Loading…")
@@ -102,7 +101,7 @@ class DashboardView(ctk.CTkScrollableFrame):
         for lbl, val in zip(self.stat_labels, values):
             lbl.configure(text=val)
 
-        # Render priority breakdown bars
+        # Render priority breakdown bars.
         for widget in self.trends_body.winfo_children():
             widget.destroy()
 

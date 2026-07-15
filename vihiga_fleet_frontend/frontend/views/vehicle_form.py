@@ -1,4 +1,3 @@
-# frontend/views/vehicle_form.py
 import customtkinter as ctk
 from tkinter import messagebox
 import requests
@@ -21,9 +20,7 @@ class VehicleFormView(ctk.CTkScrollableFrame):
             row=0, column=0, columnspan=2, padx=theme.PAD, pady=(18, 10), sticky="w"
         )
 
-        # Only "License Plate Number", "Model", and "Engine Size (CC)" map to the backend's
-        # VehicleCreateSchema (plate_number, model, engine_size_cc). The rest are collected
-        # for future backend fields but aren't sent yet, since the API doesn't accept them.
+
         labels = [
             "License Plate Number *", "Model *", "Engine Size (CC) *",
             "VIN / Serial Number", "Model Year", "Make"

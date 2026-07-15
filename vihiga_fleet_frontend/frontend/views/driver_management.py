@@ -15,9 +15,6 @@ except ImportError:
 
 BASE_URL = "http://127.0.0.1:8000/api/v1/telematics"
 
-# The backend's status endpoint only toggles between active/suspended and ignores
-# any request body, so status changes are routed through PUT /drivers/{id} instead,
-# which properly validates against this allowed set.
 STATUS_DISPLAY_TO_BACKEND = {
     "Active": "active",
     "Suspended": "suspended",
@@ -221,10 +218,7 @@ class DriverManagementView(ctk.CTkFrame):
                 }
 
                 try:
-                    # The register endpoint requires a multipart profile_photo field.
-                    # We send a tiny 1x1 placeholder image for bulk rows so the request
-                    # validates; swap in a real photo per-driver later via the Edit modal
-                    # once the backend supports attaching one post-registration.
+                 
                     placeholder = ("placeholder.png", _blank_png_bytes(), "image/png")
                     r = requests.post(f"{BASE_URL}/drivers/register", data=payload, files={"profile_photo": placeholder})
 
@@ -385,9 +379,7 @@ class DriverManagementView(ctk.CTkFrame):
         emp_id = driver_data.get("employee_id")
         new_status = STATUS_DISPLAY_TO_BACKEND.get(display_choice, "pending")
         try:
-            # PUT /drivers/{employee_id} validates against the full status set
-            # (pending/active/suspended/on_leave), unlike the PATCH .../status
-            # toggle endpoint which ignores its request body entirely.
+           
             r = requests.put(f"{BASE_URL}/drivers/{emp_id}", json={"status": new_status})
 
             if r.status_code in [200, 202]:

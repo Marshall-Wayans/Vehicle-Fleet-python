@@ -1,4 +1,3 @@
-# frontend/views/auth.py
 import customtkinter as ctk
 import re
 from services.api import APIService

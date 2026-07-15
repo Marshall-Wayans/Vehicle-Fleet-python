@@ -1,4 +1,3 @@
-# frontend/views/fuel_consumption.py
 import customtkinter as ctk
 from tkinter import messagebox
 from datetime import datetime, timedelta
@@ -112,7 +111,7 @@ class FuelConsumptionView(ctk.CTkFrame):
             forecast_frame, text="🔄 Synchronize Logs", height=40, command=self.refresh_fuel_analytics
         ).pack(fill="x", padx=theme.PAD, pady=(0, 20))
 
-    # ------------------------------------------------------------------
+   
     def refresh_fuel_analytics(self):
         """Kicks off both the 'today' summary card refresh and the 7-day trend crawl on a background thread."""
         self.txt_vehicle_list.delete("1.0", "end")
@@ -120,7 +119,7 @@ class FuelConsumptionView(ctk.CTkFrame):
         threading.Thread(target=self._async_refresh, daemon=True).start()
 
     def _async_refresh(self):
-        # 1. Today's live summary card
+        
         summary = None
         try:
             r = requests.get(f"{TELEMATICS_URL}/fleet/fuel-summary", timeout=8)
@@ -129,7 +128,7 @@ class FuelConsumptionView(ctk.CTkFrame):
         except Exception as e:
             print(f"[UI SYNC EXCEPTION] fuel-summary fetch failed: {e}")
 
-        # 2. Roll up the last 7 days of /fleet/daily-log into a per-vehicle trend
+        
         per_vehicle = {}
         rolling_total_cost = 0.0
         for offset in range(7):

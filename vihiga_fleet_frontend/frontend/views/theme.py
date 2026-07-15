@@ -1,4 +1,3 @@
-# frontend/views/theme.py
 import customtkinter as ctk
 
 

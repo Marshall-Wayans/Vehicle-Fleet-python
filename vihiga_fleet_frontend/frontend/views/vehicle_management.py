@@ -1,4 +1,3 @@
-# frontend/views/vehicle_management.py
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 import requests

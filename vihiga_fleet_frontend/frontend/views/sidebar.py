@@ -1,4 +1,3 @@
-# frontend/views/sidebar.py
 import customtkinter as ctk
 from . import theme
 
@@ -10,7 +9,7 @@ class SidebarView(ctk.CTkFrame):
         self.buttons = {}
         self.active_view = "Dashboard"
 
-        # --- Brand mark -------------------------------------------------
+        
         brand = ctk.CTkFrame(self, fg_color="transparent")
         brand.pack(fill="x", padx=20, pady=(24, 20))
 
@@ -23,9 +22,7 @@ class SidebarView(ctk.CTkFrame):
 
         ctk.CTkFrame(self, fg_color=theme.INK_SOFT, height=1).pack(fill="x", padx=20, pady=(0, 16))
 
-        # Grouped navigation reads like a dispatch console: overview, then the
-        # fleet's moving parts, then admin. Groups are a real distinction here
-        # (day-to-day ops vs. account), so the eyebrow labels earn their place.
+  
         groups = [
             ("OVERVIEW", [
                 ("📊", "Dashboard", "Dashboard"),
@@ -53,7 +50,7 @@ class SidebarView(ctk.CTkFrame):
             for icon, display_name, internal_name in items:
                 self._make_nav_button(icon, display_name, internal_name)
 
-        # Push profile + logout to the bottom
+        
         ctk.CTkFrame(self, fg_color="transparent").pack(fill="both", expand=True)
         ctk.CTkFrame(self, fg_color=theme.INK_SOFT, height=1).pack(fill="x", padx=20, pady=(4, 10))
         self._make_nav_button("👤", "User Profile", "Profile")
@@ -65,10 +62,7 @@ class SidebarView(ctk.CTkFrame):
         row = ctk.CTkFrame(self, fg_color="transparent")
         row.pack(fill="x", padx=10, pady=2)
 
-        # NOTE: an empty CTkFrame with no children doesn't shrink to fit content
-        # (there's no content to fit), so it silently keeps customtkinter's
-        # default 200px height unless you set one explicitly — that one bug is
-        # what was stretching every nav row to ~200px tall.
+   
         indicator = ctk.CTkFrame(row, width=3, height=38, fg_color="transparent", corner_radius=2)
         indicator.pack(side="left", fill="y", padx=(0, 4))
 

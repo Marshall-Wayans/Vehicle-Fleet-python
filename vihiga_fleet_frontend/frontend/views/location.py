@@ -1,4 +1,3 @@
-# frontend/views/location.py
 import customtkinter as ctk
 from datetime import datetime
 import requests
@@ -18,7 +17,7 @@ class LocationView(ctk.CTkFrame):
 
         theme.h1(self, "Vehicle Tracking").grid(row=0, column=0, columnspan=2, sticky="w", padx=2, pady=(0, 16))
 
-        # Live state, populated from the backend
+    
         self.vehicles = []
         self.drivers_by_id = {}
         self.selected_vehicle = None
